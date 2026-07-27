@@ -1,0 +1,8 @@
+{
+  "name": "Codex Drive Complete Development Pack",
+  "target_model": "GPT-5.3 Codex Spark",
+  "reference_image": "reference/source-screenshot.jpg",
+  "deliverable_type": "implementation specification + runnable starter scaffold",
+  "version": "1.0.0",
+  "generated_files": 32
+}

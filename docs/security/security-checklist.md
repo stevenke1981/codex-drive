@@ -1,0 +1,25 @@
+# 安全清單
+
+- [ ] Argon2id
+- [ ] HttpOnly Secure SameSite cookie
+- [ ] CSRF token
+- [ ] CSP
+- [ ] HSTS in production
+- [ ] MIME sniffing disabled
+- [ ] Filename escaped
+- [ ] Object keys non-guessable
+- [ ] Server-side authorization
+- [ ] Workspace boundary test
+- [ ] Presigned URL TTL <= 15 minutes
+- [ ] PAT hash only
+- [ ] PAT scopes
+- [ ] PAT folder boundary
+- [ ] Rate limiting
+- [ ] Audit logs
+- [ ] ClamAV quarantine
+- [ ] Upload size limit
+- [ ] ZIP bomb policy
+- [ ] Dependency audit
+- [ ] Secret scanning
+- [ ] Backup encryption
+- [ ] Restore drill
