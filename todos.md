@@ -46,10 +46,10 @@
 
 ## P4
 
-- [ ] MCP PAT management
+- [x] MCP PAT management
 - [ ] MCP tools
-- [ ] MCP scopes and folder boundary
-- [ ] Audit logs
+- [x] MCP scopes and folder boundary
+- [x] Audit logs
 - [ ] Admin quota UI
 - [ ] i18n
 - [ ] Accessibility
@@ -79,3 +79,4 @@
 - 2026-07-27：審查修正後，手機抽屜具 initial focus、Tab focus trap 與背景 inert；`FileList` 具 loading/error/list/grid 測試，`UploadQueue` 具收合測試。`npm --workspace apps/web run typecheck`、Vitest（9 tests）、`cargo fmt --all -- --check` 與 `cargo check --workspace --all-targets` 均通過。
 - 2026-07-27：WSLC 2.9.4.0 最小 `hello-world` 成功；以 `Containerfile` 建置 `codex-drive-api:dev` 成功，獨立 smoke 容器在 `127.0.0.1:18080` 回傳 `/api/v1/health`，日誌、inspect 與 `uname` 均正常；測試容器已停止並自動移除，映像保留。
 - 2026-07-27：以 WSLC 進行 Compose 等效多服務驗收：具名 bridge network 上的 PostgreSQL、Redis、MinIO 與 ClamAV 皆達 healthy；`pg_isready`、`redis-cli ping`、MinIO live probe、`clamdscan --ping 3` 均成功，並用 MinIO MC 建立 `codex-drive` bucket。四個 smoke 容器已停止並自動移除；測試 network 與 volumes 保留，未執行 prune。Docker Compose CLI 實測仍待支援 Compose 的環境。
+- 2026-07-27：新增 PostgreSQL migration（identity、workspace membership、nodes、file versions、PAT 與 audit events），以隔離 PostgreSQL 套用成功並確認五張核心資料表。MCP PAT 實作只顯示一次明文、SHA-256 pepper hash、到期／撤銷與角色限制；PAT scope、遞迴資料夾邊界、`audit_events` 均由 API 後端強制。資料庫同時禁止跨工作區的節點／PAT 邊界參照與刪除 PAT 邊界資料夾，PAT 建立／撤銷與稽核為單一交易；資料 API 要求至少 32 bytes secret，登入連續五次失敗會封鎖 60 秒。`TEST_DATABASE_URL` 僅接受專用 `codex_drive_test*` 資料庫；其真實 PostgreSQL 整合測試驗證登入、PAT 建立、MCP mkdir/list、跨邊界 stat 拒絕、邊界刪除拒絕、稽核讀取、撤銷後拒絕與登入節流（1 passed）。儲存型 MCP tools 仍待 P2/P3 真實 S3 流程，未標示完成。

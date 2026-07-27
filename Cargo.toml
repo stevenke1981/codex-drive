@@ -17,3 +17,11 @@ uuid = { version = "1", features = ["v4", "serde"] }
 thiserror = "2"
 tower = "0.5"
 http-body-util = "0.1"
+argon2 = "0.5"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+jsonwebtoken = { version = "10.1", default-features = false, features = ["rust_crypto"] }
+rand = "0.9"
+sha2 = "0.10"
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "migrate", "macros"] }
+subtle = "2.6"
